@@ -6,6 +6,16 @@ A lightweight native macOS menu bar app that pins a single-line motto or reminde
 
 > Note: The in-app menu and settings labels are currently in Korean.
 
+## Screenshots
+
+**Menu bar**
+
+<img src="docs/images/menubar.png" alt="MenubarMotto in the macOS menu bar" />
+
+**Settings window**
+
+<img src="docs/images/settings.png" alt="MenubarMotto settings window" width="460" />
+
 ## Requirements
 
 - macOS (macOS 13 or newer for the prebuilt release)
@@ -106,6 +116,16 @@ Available options in Settings (`설정...`):
 ## 한국어 가이드
 
 macOS 상단 메뉴 막대에 한 줄 문구를 고정해 두는 초경량 네이티브 앱입니다. 외부 패키지 없이 기본 macOS 프레임워크(`Cocoa`, `SwiftUI`, `Combine`)만으로 빌드됩니다.
+
+### 미리보기
+
+**메뉴 막대**
+
+<img src="docs/images/menubar.png" alt="macOS 메뉴 막대에 표시된 MenubarMotto" />
+
+**설정 창**
+
+<img src="docs/images/settings.png" alt="MenubarMotto 설정 창" width="460" />
 
 ### 요구 사항
 
