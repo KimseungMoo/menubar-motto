@@ -10,7 +10,7 @@ A lightweight native macOS menu bar app that pins a single-line motto or reminde
 
 **Menu bar**
 
-<img src="docs/images/menubar.png" alt="MenubarMotto in the macOS menu bar" />
+<img src="docs/images/menubar-preview.png" alt="MenubarMotto in the macOS menu bar" />
 
 **Settings window**
 
@@ -121,7 +121,7 @@ macOS 상단 메뉴 막대에 한 줄 문구를 고정해 두는 초경량 네�
 
 **메뉴 막대**
 
-<img src="docs/images/menubar.png" alt="macOS 메뉴 막대에 표시된 MenubarMotto" />
+<img src="docs/images/menubar-preview.png" alt="macOS 메뉴 막대에 표시된 MenubarMotto" />
 
 **설정 창**
 
