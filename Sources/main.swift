@@ -96,6 +96,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             window.styleMask = [.titled, .closable]
             window.isReleasedWhenClosed = false
             window.delegate = self
+            let fitting = hostingController.view.fittingSize
+            window.setContentSize(NSSize(width: max(460, fitting.width), height: fitting.height))
             window.center()
             settingsWindow = window
         }

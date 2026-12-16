@@ -81,7 +81,7 @@ struct SettingsView: View {
                                 }
                             }
                         }
-                        .frame(maxHeight: 110)
+                        .frame(height: min(CGFloat(settings.presets.count) * 34 + 6, 130))
                     }
                 }
                 .padding(6)
@@ -108,7 +108,9 @@ struct SettingsView: View {
                             }
                         }
                         .labelsHidden()
-                        .pickerStyle(.segmented)
+                        .pickerStyle(.menu)
+                        .frame(width: 140, alignment: .leading)
+                        Spacer()
                     }
 
                     HStack {
@@ -142,8 +144,9 @@ struct SettingsView: View {
                 .padding(6)
             }
         }
-        .padding(16)
-        .frame(width: 440)
+        .padding(18)
+        .frame(width: 460)
+        .fixedSize(horizontal: false, vertical: true)
     }
 
     private var previewFont: Font {
