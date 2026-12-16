@@ -16,6 +16,16 @@ A lightweight native macOS menu bar app that pins a single-line motto or reminde
 
 ## Install and Run
 
+Downloads and extracts `menubar-motto-main` into the current directory without requiring Git (requires Xcode Command Line Tools, `xcode-select --install`):
+
+```bash
+curl -fL https://github.com/KimseungMoo/menubar-motto/archive/refs/heads/main.tar.gz | tar -xz
+cd menubar-motto-main
+bash install.sh
+```
+
+Alternative with `git clone`:
+
 ```bash
 git clone https://github.com/KimseungMoo/menubar-motto.git
 cd menubar-motto
@@ -83,6 +93,16 @@ macOS 상단 메뉴 막대에 한 줄 문구를 고정해 두는 초경량 네�
   ```
 
 ### 설치 및 실행
+
+Git 없이 현재 폴더에 `menubar-motto-main`을 내려받아 압축을 풀고 설치합니다 (Xcode Command Line Tools 필요, `xcode-select --install`):
+
+```bash
+curl -fL https://github.com/KimseungMoo/menubar-motto/archive/refs/heads/main.tar.gz | tar -xz
+cd menubar-motto-main
+bash install.sh
+```
+
+`git clone`을 사용하는 경우:
 
 ```bash
 git clone https://github.com/KimseungMoo/menubar-motto.git
