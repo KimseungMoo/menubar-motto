@@ -8,15 +8,32 @@ A lightweight native macOS menu bar app that pins a single-line motto or reminde
 
 ## Requirements
 
-- macOS
-- Xcode Command Line Tools (`swiftc`):
-  ```bash
-  xcode-select --install
-  ```
+- macOS (macOS 13 or newer for the prebuilt release)
+- Homebrew (for installing the prebuilt universal app without needing a source build)
+- Xcode Command Line Tools (`swiftc`): required to build from source (`xcode-select --install`)
 
 ## Install and Run
 
-Downloads and extracts `menubar-motto-main` into the current directory without requiring Git (requires Xcode Command Line Tools, `xcode-select --install`):
+### Homebrew (Recommended)
+
+Installs the prebuilt universal app without needing a source build. Running `brew trust KimseungMoo/tap` is a one-time setup for this tap:
+
+```bash
+brew tap KimseungMoo/tap
+brew trust KimseungMoo/tap
+brew install --cask KimseungMoo/tap/menubar-motto
+open -a MenubarMotto
+```
+
+> Note: The prebuilt app is ad-hoc signed and not notarized. On first launch, macOS Gatekeeper may block it; if so, allow it in **System Settings > Privacy & Security** and open it again.
+
+Unlike the source install script (`install.sh`), Homebrew installation does not enable Launch at Login automatically. You can turn on `로그인 시 자동 실행` anytime in `설정...`. If you previously installed `MenubarMotto` from source, remove the older `~/Applications/MenubarMotto.app` before enabling Launch at Login for the Homebrew installation because `~/Applications/MenubarMotto.app` takes precedence.
+
+### Build from Source (Alternative)
+
+Requires Xcode Command Line Tools (`xcode-select --install`).
+
+Downloads and extracts `menubar-motto-main` into the current directory without requiring Git:
 
 ```bash
 curl -fL https://github.com/KimseungMoo/menubar-motto/archive/refs/heads/main.tar.gz | tar -xz
@@ -57,17 +74,23 @@ Available options in Settings (`설정...`):
 
 ## Launch at Login
 
-- `install.sh` registers `~/Library/LaunchAgents/com.local.menubar-motto.plist` automatically so `MenubarMotto` starts on login.
-- You can toggle `로그인 시 자동 실행` on or off at any time in `설정...`. When turned on, the LaunchAgent points to `~/Applications/MenubarMotto.app/Contents/MacOS/MenubarMotto` (or the current executable path if not installed there).
+- Homebrew installation does **not** enable Launch at Login automatically. Open `설정...` and turn on `로그인 시 자동 실행` if you want `MenubarMotto` to start on login. If an older `~/Applications/MenubarMotto.app` exists from a previous source installation, remove it first because it takes precedence over the Homebrew installation.
+- The source install script (`install.sh`) registers `~/Library/LaunchAgents/com.local.menubar-motto.plist` automatically so `MenubarMotto` starts on login.
+- You can toggle `로그인 시 자동 실행` on or off at any time in `설정...`. When turned on, the LaunchAgent points to `~/Applications/MenubarMotto.app/Contents/MacOS/MenubarMotto` if present, and otherwise uses the current executable path.
 
 ## Quit and Uninstall
 
 - **Quit**: Click the menu bar text and select `종료` (`⌘Q`). Because `KeepAlive` is `false`, the app stays closed until you start it again or log back in (if the LaunchAgent is enabled).
 - **Uninstall**:
-  ```bash
-  bash uninstall.sh
-  ```
-  `uninstall.sh` unloads the LaunchAgent with `launchctl bootout`, terminates `MenubarMotto`, and removes both `~/Applications/MenubarMotto.app` and `~/Library/LaunchAgents/com.local.menubar-motto.plist`.
+  - If installed via Homebrew, turn off `로그인 시 자동 실행` in `설정...` (if enabled), quit `MenubarMotto`, and run:
+    ```bash
+    brew uninstall --cask KimseungMoo/tap/menubar-motto
+    ```
+  - If installed from source:
+    ```bash
+    bash uninstall.sh
+    ```
+    `uninstall.sh` unloads the LaunchAgent with `launchctl bootout`, terminates `MenubarMotto`, and removes both `~/Applications/MenubarMotto.app` and `~/Library/LaunchAgents/com.local.menubar-motto.plist`.
 - Optionally remove saved preferences:
   ```bash
   defaults delete com.local.menubar-motto
@@ -86,15 +109,32 @@ macOS 상단 메뉴 막대에 한 줄 문구를 고정해 두는 초경량 네�
 
 ### 요구 사항
 
-- macOS
-- Xcode Command Line Tools (`swiftc`):
-  ```bash
-  xcode-select --install
-  ```
+- macOS (사전 빌드 릴리스는 macOS 13 이상 필요)
+- Homebrew (소스 빌드 없이 사전 빌드된 유니버설 앱 설치용)
+- Xcode Command Line Tools (`swiftc`): 소스에서 직접 빌드할 때 필요 (`xcode-select --install`)
 
 ### 설치 및 실행
 
-Git 없이 현재 폴더에 `menubar-motto-main`을 내려받아 압축을 풀고 설치합니다 (Xcode Command Line Tools 필요, `xcode-select --install`):
+#### Homebrew로 설치 (권장)
+
+소스 빌드 없이 사전 빌드된 유니버설 앱을 설치합니다. `brew trust KimseungMoo/tap`은 이 탭에 대해 처음 한 번만 설정하면 됩니다.
+
+```bash
+brew tap KimseungMoo/tap
+brew trust KimseungMoo/tap
+brew install --cask KimseungMoo/tap/menubar-motto
+open -a MenubarMotto
+```
+
+> 안내: 사전 빌드 앱은 임시(ad-hoc) 서명되어 있으며 Apple 공증(notarization)을 받지 않았습니다. 최초 실행 시 macOS Gatekeeper 경고가 뜨면 **시스템 설정 > 개인정보 보호 및 보안**에서 실행을 허용한 뒤 다시 열어 주세요.
+
+소스 설치 스크립트(`install.sh`)와 달리 Homebrew 설치는 로그인 자동 실행을 자동으로 켜지 않습니다. 필요하면 `설정...`에서 `로그인 시 자동 실행`을 켤 수 있습니다. 이전에 소스 설치로 만든 `~/Applications/MenubarMotto.app`이 남아 있으면 해당 경로가 우선 적용되므로, Homebrew 설치에서 로그인 자동 실행을 켜기 전에 기존 `~/Applications/MenubarMotto.app`을 먼저 삭제해 주세요.
+
+#### 소스에서 빌드 (대안)
+
+Xcode Command Line Tools(`xcode-select --install`)가 필요합니다.
+
+Git 없이 현재 폴더에 `menubar-motto-main`을 내려받아 압축을 풀고 설치합니다.
 
 ```bash
 curl -fL https://github.com/KimseungMoo/menubar-motto/archive/refs/heads/main.tar.gz | tar -xz
@@ -135,17 +175,23 @@ bash install.sh
 
 ### 로그인 자동 실행
 
-- `install.sh` 실행 시 `~/Library/LaunchAgents/com.local.menubar-motto.plist`가 자동 등록되어 로그인 시 실행됩니다.
-- `설정...` 창의 `로그인 시 자동 실행` 토글로 언제든 켜거나 끌 수 있습니다. 켤 때는 `~/Applications/MenubarMotto.app/Contents/MacOS/MenubarMotto` 경로(해당 경로에 없으면 현재 실행 파일 경로)를 등록합니다.
+- Homebrew로 설치한 경우에는 로그인 자동 실행이 자동으로 켜지지 않습니다. 로그인 시 자동 실행하려면 `설정...`에서 `로그인 시 자동 실행`을 켜 주세요. 이전에 소스 설치로 만든 `~/Applications/MenubarMotto.app`이 남아 있으면 우선 적용되므로, 로그인 자동 실행을 켜기 전에 기존 앱을 먼저 삭제해야 합니다.
+- 소스 설치 스크립트(`install.sh`)를 사용한 경우에는 `~/Library/LaunchAgents/com.local.menubar-motto.plist`가 자동 등록되어 로그인 시 실행됩니다.
+- `설정...` 창의 `로그인 시 자동 실행` 토글로 언제든 켜거나 끌 수 있습니다. 켤 때는 `~/Applications/MenubarMotto.app/Contents/MacOS/MenubarMotto` 경로가 있으면 해당 경로를 우선 등록하고, 없을 때만 현재 실행 파일 경로를 등록합니다.
 
 ### 종료 및 제거
 
 - **종료**: 메뉴 막대 문구를 클릭해 `종료` (`⌘Q`)를 선택합니다. `KeepAlive`가 `false`이므로 다시 실행하거나(또는 자동 실행이 켜진 상태에서 재로그인하기 전까지) 종료 상태가 유지됩니다.
 - **제거**:
-  ```bash
-  bash uninstall.sh
-  ```
-  `uninstall.sh`는 `launchctl bootout`으로 LaunchAgent를 해제하고 실행 중인 `MenubarMotto`를 종료한 뒤, `~/Applications/MenubarMotto.app`과 `~/Library/LaunchAgents/com.local.menubar-motto.plist`를 삭제합니다.
+  - Homebrew로 설치한 경우 `설정...`에서 `로그인 시 자동 실행`을 먼저 끄고(켜 둔 경우) 앱을 종료한 뒤 아래 명령을 실행합니다.
+    ```bash
+    brew uninstall --cask KimseungMoo/tap/menubar-motto
+    ```
+  - 소스에서 설치한 경우:
+    ```bash
+    bash uninstall.sh
+    ```
+    `uninstall.sh`는 `launchctl bootout`으로 LaunchAgent를 해제하고 실행 중인 `MenubarMotto`를 종료한 뒤, `~/Applications/MenubarMotto.app`과 `~/Library/LaunchAgents/com.local.menubar-motto.plist`를 삭제합니다.
 - 저장된 설정까지 지우려면 아래 명령을 추가로 실행합니다.
   ```bash
   defaults delete com.local.menubar-motto
